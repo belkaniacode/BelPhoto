@@ -1,0 +1,61 @@
+name: Arch Linux release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - name: Install build dependencies
+        run: >-
+          pacman -Syu --noconfirm --needed git python python-build python-installer
+          python-setuptools python-wheel python-gobject python-cairo gtk3 gdk-pixbuf2
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate release tag
+        shell: bash
+        run: |
+          source PKGBUILD
+          test "$GITHUB_REF_NAME" = "v${pkgver}-${pkgrel}"
+      - name: Build package as an unprivileged user
+        run: |
+          useradd --create-home builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+          runuser -u builder -- makepkg --noconfirm
+          sha256sum belphoto-*.pkg.tar.zst > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arch-package
+          path: |
+            belphoto-*.pkg.tar.zst
+            SHA256SUMS
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: arch-package
+          path: release
+      - name: Publish release and package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$RELEASE_TAG" release/* \
+            --verify-tag \
+            --title "BelPhoto ${RELEASE_TAG#v}" \
+            --notes "Image viewer and annotation editor for Arch Linux. Download the package and install it with sudo pacman -U. Originals are never overwritten when saving edits. SHA256SUMS contains the package checksum."

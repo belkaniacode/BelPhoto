@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Build and Arch packaging outputs
+/build/
+/dist/
+/pkg/
+*.pkg.tar.*
+*.src.tar.*
+*.whl
+
+# Local AI tools, instructions and session artifacts
+.ai-factory/
+.code-review-graph/
+.beltasker-*
+.claude/
+.codex/
+.cursor/
+.aider*
+.continue/
+.windsurf/
+.serena/
+.clinerules/
+.roo/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.cursorrules
+.windsurfrules
+.mcp.json
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+/docs/QUALITY.md
+
+# Editor state
+.vscode/
+.idea/
+*.log
+.DS_Store
+
+# Local credentials
+.env
+.env.*
+!.env.example
+credentials.json

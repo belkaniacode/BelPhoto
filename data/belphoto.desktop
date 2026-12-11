@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=BelPhoto
+GenericName=Photo Viewer
+GenericName[ru]=Просмотр фото
+Comment=View photos and add arrows, text and emoji marks
+Comment[ru]=Просмотр фото с пометками: стрелки, текст, эмодзи
+Exec=belphoto %f
+Icon=belphoto
+Terminal=false
+Categories=Graphics;Viewer;
+MimeType=image/jpeg;image/png;image/gif;image/bmp;image/webp;image/tiff;
+StartupNotify=true
+Keywords=photo;image;viewer;picture;
+Keywords[ru]=фото;картинка;просмотр;изображение;

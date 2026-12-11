@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "belphoto"
+version = "0.1.0"
+description = "Image viewer and annotation editor for Arch Linux"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "PyGObject",
+    "pycairo",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+belphoto = "belphoto.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
