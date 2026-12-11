@@ -6,6 +6,20 @@ emoji or redactions. Save edits as a new PNG or JPEG copy; originals are not ove
 
 The interface is currently in Russian.
 
+## Screenshots
+
+**View images**
+
+![BelPhoto viewing a snowy forest under the northern lights](docs/images/01-viewer.png)
+
+**Edit mode**
+
+![BelPhoto editor with a city portrait and its tools, colors and size controls](docs/images/02-editor.png)
+
+**Arrows, shapes and text**
+
+![BelPhoto showing a golden retriever with an arrow, an ellipse and a text annotation](docs/images/03-annotations.png)
+
 ## Install on Arch Linux
 
 Download the latest `.pkg.tar.zst` from [Releases](https://github.com/belkaniacode/BelPhoto/releases), then run:
